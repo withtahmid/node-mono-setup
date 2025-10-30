@@ -7,7 +7,7 @@ import { baseBackendURL } from "./config/urls";
 export const trpc = createTRPCReact<AppRouter>();
 
 const getHeader = () => {
-    const token = localStorage.getItem("conversationId");
+    const token = localStorage.getItem("TOKEN");
     return token ? { Authorization: `Bearer ${token}` } : {};
 };
 

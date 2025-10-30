@@ -7,6 +7,8 @@ import { appRouter, AppRouter } from "./routers/index.mjs";
 import { createContext } from "./trpc/context.mjs";
 import { logger } from "./utils/logger.mjs";
 import run_bootstrap from "./bootstrap.mjs";
+import { configEnv, e } from "@withtahmid/safenv";
+import { env } from "./env.mjs";
 
 await run_bootstrap();
 
@@ -43,7 +45,7 @@ if (process.env.NODE_ENV === "development") {
     );
 }
 
-const port = process.env.SERVER_PORT;
+const port = env.PORT;
 
 app.listen(port, () => {
     logger.info(`SERVER STARTED LISTENING ON PORT: ${port}`);

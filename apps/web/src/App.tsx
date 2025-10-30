@@ -1,18 +1,22 @@
-import { createContext, useState } from "react";
-import "./App.css";
-import { trpc, trpcClient } from "./trpc";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import "./App.css";
 import Hello from "./pages/Hello";
-
-const AppContext = createContext(null);
+import RootStore from "./store/RootStore";
+import { StoreProvider } from "./store/StoreContext";
+import { trpc, trpcClient } from "./trpc";
 
 const App = () => {
     const [client] = useState(() => trpcClient);
     const [queryClient] = useState(() => new QueryClient());
+    const store = useMemo(() => {
+        return new RootStore();
+    }, []);
 
     return (
         <trpc.Provider client={client} queryClient={queryClient}>
             <QueryClientProvider client={queryClient}>
+                <StoreProvider store={store}></StoreProvider>
                 <Hello />
             </QueryClientProvider>
         </trpc.Provider>
