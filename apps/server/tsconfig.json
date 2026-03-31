@@ -6,7 +6,8 @@
         "moduleResolution": "node",
         "outDir": "./dist",
         "sourceRoot": "./src",
-        "lib": ["ES2021"],
+
+        "lib": ["ES2021", "DOM"],
         /* Visit https://aka.ms/tsconfig.json to read more about this file */
         /* Projects */
         "incremental": true /* Enable incremental compilation */,
@@ -88,6 +89,6 @@
         /* Completeness */
         // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
         "skipLibCheck": true,
-        "jsx": "react"
+        "jsx": "react-jsx"
     }
 }

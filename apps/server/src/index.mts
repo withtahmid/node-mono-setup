@@ -2,13 +2,12 @@ import * as trpcExpress from "@trpc/server/adapters/express";
 import cors from "cors";
 import express from "express";
 import { expressHandler } from "trpc-playground/handlers/express";
+import run_bootstrap from "./bootstrap.mjs";
 import { playgroundEndpoint, trpcApiEndpoint } from "./config/endpoint.mjs";
+import { ENV } from "./env.mjs";
 import { appRouter, AppRouter } from "./routers/index.mjs";
 import { createContext } from "./trpc/context.mjs";
 import { logger } from "./utils/logger.mjs";
-import run_bootstrap from "./bootstrap.mjs";
-import { configEnv, e } from "@withtahmid/safenv";
-import { env } from "./env.mjs";
 
 await run_bootstrap();
 
@@ -45,8 +44,6 @@ if (process.env.NODE_ENV === "development") {
     );
 }
 
-const port = env.PORT;
-
-app.listen(port, () => {
-    logger.info(`SERVER STARTED LISTENING ON PORT: ${port}`);
+app.listen(ENV.PORT, () => {
+    logger.info(`SERVER STARTED LISTENING ON PORT: ${ENV.PORT}`);
 });

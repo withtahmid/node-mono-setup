@@ -1,9 +1,10 @@
 import { Pool } from "pg";
+import { ENV } from "../env.mjs";
 // dotenv.config();
 
 const createPGPool = (): Pool => {
     return new Pool({
-        connectionString: process.env.DATABASE_URL,
+        connectionString: ENV.DATABASE_URL,
         ssl: { rejectUnauthorized: false },
     });
 };

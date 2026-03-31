@@ -1,7 +1,7 @@
 import winston from "winston";
-import { env } from "../env.mjs";
+import { ENV } from "../env.mjs";
 const { combine, timestamp, printf, colorize, align } = winston.format;
-const isDev = env.NODE_ENV !== "production";
+const isDev = ENV.NODE_ENV !== "production";
 export const logger = winston.createLogger({
     level: isDev ? "silly" : "info",
     format: combine(

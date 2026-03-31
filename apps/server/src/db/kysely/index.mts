@@ -3,9 +3,9 @@ import { Pool } from "pg";
 import { DB } from "./types.mjs";
 import createPGPool from "../index.mjs";
 
-export const createQueryBuilder = (): Kysely<DB> => {
+export const createQueryBuilder = (pool: Pool): Kysely<DB> => {
     const dialect = new PostgresDialect({
-        pool: createPGPool(),
+        pool,
     });
     return new Kysely<DB>({
         dialect,

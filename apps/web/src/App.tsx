@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import "./App.css";
-import Hello from "./pages/Hello";
+import Health from "./pages/Health";
 import RootStore from "./store/RootStore";
 import { StoreProvider } from "./store/StoreContext";
 import { trpc, trpcClient } from "./trpc";
@@ -17,7 +17,7 @@ const App = () => {
         <trpc.Provider client={client} queryClient={queryClient}>
             <QueryClientProvider client={queryClient}>
                 <StoreProvider store={store}></StoreProvider>
-                <Hello />
+                <Health />
             </QueryClientProvider>
         </trpc.Provider>
     );

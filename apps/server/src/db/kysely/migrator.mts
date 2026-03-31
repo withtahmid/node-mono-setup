@@ -8,7 +8,6 @@ import pg, { Pool } from "pg";
 
 import createPGPool from "../index.mjs";
 import { logger } from "../../utils/logger.mjs";
-// dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -75,22 +74,19 @@ export const migrate = async (forward: boolean): Promise<void> => {
     console.log(divider);
 
     if (error) {
-        console.error("failed to migrate");
-        console.error(error);
+        logger.error("failed to migrate");
+        logger.error(error);
         process.exit(1);
     }
-    if (error) {
-        console.error("failed to migrate");
-        console.error(error);
-        process.exit(1);
+    try {
+        await db.destroy();
+    } catch (error) {
+        logger.error("Failed to destroy database connection");
+        logger.error(error);
     }
 };
 
-export const run_migration = async ({
-    migrateMode,
-}: {
-    migrateMode: "up" | "down";
-}) => {
+export const run_migration = async ({ migrateMode }: { migrateMode: "up" | "down" }) => {
     logger.debug(`Running migration in ${migrateMode} mode...`);
     if (migrateMode !== "up" && migrateMode !== "down") {
         throw new Error("Invalid migrateMode. Use 'up' or 'down'.");

@@ -4,5 +4,13 @@
             "mode": "auto"
         }
     ],
-    "cSpell.words": ["codegen", "kysely", "safenv", "timestamptz", "withtahmid"]
+    "cSpell.words": [
+        "codegen",
+        "kysely",
+        "maildev",
+        "safenv",
+        "sslmode",
+        "timestamptz",
+        "withtahmid"
+    ]
 }
