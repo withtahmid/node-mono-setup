@@ -45,4 +45,9 @@ export const sendEmail = async (
     }
 };
 
-logger.info("Mailer service initialized and ready to send emails.");
+export const createMailService = () => {
+    return {
+        sendEmail,
+    };
+    logger.info("Mailer service initialized and ready to send emails.");
+};

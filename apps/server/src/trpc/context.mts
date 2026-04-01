@@ -4,7 +4,6 @@ import { createQueryBuilder } from "../db/kysely/index.mjs";
 import { logger } from "../utils/logger.mjs";
 import { getUserFromAuthHeader } from "./auth.mjs";
 import { createServices } from "../services/index.mjs";
-// import { createServices } from "../services.mjs";
 
 export const createContext = async ({ req, res }: trpcExpress.CreateExpressContextOptions) => {
     const headers = req.headers;

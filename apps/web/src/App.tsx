@@ -1,23 +1,21 @@
+import { rootStore } from "@/stores/RootStore";
+import { StoreProvider } from "@/stores/useStore";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
-import "./App.css";
-import Health from "./pages/Health";
-import RootStore from "./store/RootStore";
-import { StoreProvider } from "./store/StoreContext";
-import { trpc, trpcClient } from "./trpc";
+import { useState } from "react";
+import "@/App.css";
+import { router } from "@/router";
+import { trpc, trpcClient } from "@/trpc";
+import { RouterProvider } from "react-router-dom";
 
 const App = () => {
     const [client] = useState(() => trpcClient);
     const [queryClient] = useState(() => new QueryClient());
-    const store = useMemo(() => {
-        return new RootStore();
-    }, []);
 
     return (
         <trpc.Provider client={client} queryClient={queryClient}>
             <QueryClientProvider client={queryClient}>
-                <StoreProvider store={store}></StoreProvider>
-                <Health />
+                <StoreProvider value={rootStore}></StoreProvider>
+                <RouterProvider router={router} />
             </QueryClientProvider>
         </trpc.Provider>
     );

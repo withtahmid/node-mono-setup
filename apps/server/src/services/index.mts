@@ -1,10 +1,12 @@
 import createPGPool from "../db/index.mjs";
 import { createQueryBuilder } from "../db/kysely/index.mjs";
 import { logger } from "../utils/logger.mjs";
+import { createMailService } from "./mail/mailer.mjs";
 
 type Services = {
     pgPool: ReturnType<typeof createPGPool>;
     qb: ReturnType<typeof createQueryBuilder>;
+    mailer: ReturnType<typeof createMailService>;
 };
 
 export const createServices = (): Services => {
@@ -15,5 +17,6 @@ export const createServices = (): Services => {
     return {
         pgPool,
         qb,
+        mailer: createMailService(),
     };
 };
